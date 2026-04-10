@@ -1,0 +1,37 @@
+# Library Management System - Example Commands
+# This file demonstrates all supported commands
+
+# Add books to the library
+add_book "The Great Gatsby" "F. Scott Fitzgerald" 2
+add_book "1984" "George Orwell" 1
+add_book "To Kill a Mockingbird" "Harper Lee" 3
+
+# Register library members
+register_member "Alice Johnson"
+register_member "Bob Smith"
+
+# Borrow books
+borrow_book 1 1
+borrow_book 2 1
+borrow_book 1 2
+
+# Check book availability
+check_availability 1
+
+# Try to borrow when no copies available
+borrow_book 1 1
+
+# Display member's borrowed books
+display_member_books 1
+
+# Return a book
+return_book 1 1
+
+# Check availability after return
+check_availability 1
+
+# Try to borrow with invalid member ID
+borrow_book 99 1
+
+# Display overall library status
+display_library_status
