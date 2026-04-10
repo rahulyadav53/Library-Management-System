@@ -45,23 +45,53 @@ go build -o library-management-system
 
 ## Running the Application
 
-The application accepts a command file as input:
+The application supports two modes:
+
+### Mode 1: File Mode (Multiple Commands)
+Execute multiple commands from a file:
 
 ```bash
 ./library-management-system <command_file>
 ```
 
-**Example with the provided sample data:**
+**Examples:**
 ```bash
+# Use the example file
+./library-management-system example_commands.txt
+
+# Use the test data
 ./library-management-system tests/testdata/sample_commands.txt
 ```
 
-**Or try the example file in the root directory:**
+### Mode 2: Command Mode (Single Command)
+Execute a single command directly:
+
 ```bash
-./library-management-system example_commands.txt
+./library-management-system -c "<command>"
 ```
 
-**Important:** The command file must contain library commands (like `add_book`, `register_member`, etc.), not Go source code. See the "Supported Commands" section below for the command format.
+**Examples:**
+```bash
+# Add a book
+./library-management-system -c 'add_book "1984" "George Orwell" 3'
+
+# Register a member
+./library-management-system -c 'register_member "John Doe"'
+
+# Check status
+./library-management-system -c 'display_library_status'
+```
+
+**Alternative: Use with `go run`**
+```bash
+# File mode
+go run main.go example_commands.txt
+
+# Command mode
+go run main.go -c 'add_book "Title" "Author" 2'
+```
+
+**Note:** Command file must contain library commands (like `add_book`, `register_member`, etc.), not Go source code. Each command-line invocation runs with fresh state.
 
 ## Running Tests
 
