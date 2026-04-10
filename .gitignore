@@ -1,5 +1,6 @@
 # Binaries
 bin/
+library-management-system
 *.exe
 *.dll
 *.so

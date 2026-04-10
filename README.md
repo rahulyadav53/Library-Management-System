@@ -51,10 +51,17 @@ The application accepts a command file as input:
 ./library-management-system <command_file>
 ```
 
-Example:
+**Example with the provided sample data:**
 ```bash
 ./library-management-system tests/testdata/sample_commands.txt
 ```
+
+**Or try the example file in the root directory:**
+```bash
+./library-management-system example_commands.txt
+```
+
+**Important:** The command file must contain library commands (like `add_book`, `register_member`, etc.), not Go source code. See the "Supported Commands" section below for the command format.
 
 ## Running Tests
 
