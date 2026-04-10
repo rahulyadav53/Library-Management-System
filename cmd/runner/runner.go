@@ -36,7 +36,7 @@ func (r *CommandRunner) ExecuteFile(filename string) error {
 			continue // Skip empty lines and comments
 		}
 
-		output := r.executeCommand(line)
+		output := r.ExecuteCommand(line)
 		fmt.Println(output)
 	}
 
@@ -47,8 +47,8 @@ func (r *CommandRunner) ExecuteFile(filename string) error {
 	return nil
 }
 
-// executeCommand parses and executes a single command
-func (r *CommandRunner) executeCommand(line string) string {
+// ExecuteCommand parses and executes a single command
+func (r *CommandRunner) ExecuteCommand(line string) string {
 	parts := r.parseCommandLine(line)
 	if len(parts) == 0 {
 		return "Invalid command"
