@@ -9,19 +9,21 @@ import (
 
 // LibraryService handles all library operations
 type LibraryService struct {
-	bookRepo   repository.BookRepository
-	memberRepo repository.MemberRepository
-	nextBookID   int
-	nextMemberID int
+	bookRepo           repository.BookRepository
+	memberRepo         repository.MemberRepository
+	nextBookID         int
+	nextMemberID       int
+	waitingListService *WaitingListService
 }
 
 // NewLibraryService creates a new library service
 func NewLibraryService(bookRepo repository.BookRepository, memberRepo repository.MemberRepository) *LibraryService {
 	return &LibraryService{
-		bookRepo:     bookRepo,
-		memberRepo:   memberRepo,
-		nextBookID:   1,
-		nextMemberID: 1,
+		bookRepo:           bookRepo,
+		memberRepo:         memberRepo,
+		nextBookID:         1,
+		nextMemberID:       1,
+		waitingListService: &WaitingListService{waitingLists: make(map[int][]int)},
 	}
 }
 
@@ -49,7 +51,7 @@ func (s *LibraryService) RegisterMember(name string) string {
 }
 
 // BorrowBook allows a member to borrow a book
-func (s *LibraryService) BorrowBook(memberID, bookID int) string {
+func (s *LibraryService) BorrowBook(memberID, bookID int, isAutoReservation bool) string {
 	// Check if member exists
 	member, err := s.memberRepo.FindByID(memberID)
 	if err != nil {
@@ -69,12 +71,16 @@ func (s *LibraryService) BorrowBook(memberID, bookID int) string {
 
 	// Check if book is available
 	if !book.CanBorrow() {
+		s.waitingListService.AddMemeberToWaitingList(bookID, memberID)
 		return "Cannot borrow book: No copies available"
 	}
 
 	// Perform borrowing
 	book.Borrow()
 	member.BorrowBook(bookID)
+	if isAutoReservation {
+		return fmt.Sprintf("Book \"%s\" automatically reserved for member %d from waiting list\n", book.Title, memberID)
+	}
 
 	return fmt.Sprintf("Book \"%s\" borrowed by member %d", book.Title, memberID)
 }
@@ -101,6 +107,11 @@ func (s *LibraryService) ReturnBook(memberID, bookID int) string {
 	// Perform return
 	book.Return()
 	member.ReturnBook(bookID)
+	nextMemeber, found := s.waitingListService.GetWaitingList(bookID)
+	if found {
+		fmt.Printf("Book \"%s\" is now available and will be automatically reserved for member %d from waiting list\n", book.Title, nextMemeber)
+		fmt.Print(s.BorrowBook(nextMemeber, bookID, true))
+	}
 
 	return fmt.Sprintf("Book \"%s\" returned by member %d", book.Title, memberID)
 }

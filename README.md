@@ -95,6 +95,12 @@ go run main.go -c 'add_book "Title" "Author" 2'
 
 ## Running Tests
 
+Execute single test case
+
+```bash
+go test ./service -run TestBorrowBook 
+```
+
 Execute all unit tests:
 
 ```bash

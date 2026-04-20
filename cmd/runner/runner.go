@@ -87,7 +87,8 @@ func (r *CommandRunner) ExecuteCommand(line string) string {
 		if err != nil {
 			return "Invalid book ID"
 		}
-		return r.service.BorrowBook(memberID, bookID)
+		isAutoReservation := false // Default to false for command line execution
+		return r.service.BorrowBook(memberID, bookID, isAutoReservation)
 
 	case "return_book":
 		if len(parts) != 3 {

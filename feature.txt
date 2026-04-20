@@ -1,0 +1,31 @@
+Extension Problem
+When a member tries to borrow a book that has no available copies, they can
+reserve the book.
+● Each book maintains a waiting list of member IDs.
+● When a copy is returned, it is automatically assigned to the first
+member in the waiting list.
+● A member cannot reserve the same book more than once.
+● A member who already borrowed the book cannot reserve it.
+
+Expected Behavior
+● If the book is available → borrowing proceeds normally (no
+reservation).
+● If unavailable → member is added to the waiting list by reserving a
+book.
+● On return_book, auto-assign to the first eligible member.
+Command
+
+reserve_book {member_id} {book_id}
+
+Sample Output
+
+Book ID 1 is currently unavailable. Member 3 added to the waiting
+list.
+Book "The Great Gatsby" auto-assigned to member 3 from waiting list
+
+Sample Flow
+
+borrow_book 3 1
+→ Cannot borrow book: No copies available
+reserve_book 3 1
+→ Member 3 added to waiting list for book 1
